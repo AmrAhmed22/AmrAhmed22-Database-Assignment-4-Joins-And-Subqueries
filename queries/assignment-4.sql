@@ -1,7 +1,8 @@
 
 -- see the shape of the schemas
-select * from academic.Courses
-select * from academic.Departments
+
+--select * from academic.Courses
+--select * from academic.Departments
 
 -- Task 01
 select C.Code as Code,C.Title as Title,D.[Name] as Department,C.CreditHours as [Credit Hours],C.Price as Price
@@ -27,13 +28,16 @@ order by Department,Course
 -- Task 03
 
 -- view schema
-select * from [identity].StudentProfiles
-select * from [identity].Users
+
+--select * from [identity].StudentProfiles
+--select * from [identity].Users
 
 
+
+declare @Today NVARCHAR(11) = FORMAT(GETUTCDATE(), 'dd MMM yyyy', 'en-US');
 -- main query
 select 
-FORMAT(GETUTCDATE(), 'dd MMM yyyy', 'en-US') as Today,
+@Today as Today,
 S.StudentNumber as [Student No],
 CONCAT(U.FirstName,' ',U.LastName) as [Full Name],
 U.Email as Email,
@@ -56,7 +60,7 @@ order by S.AdmissionDate desc,S.StudentNumber
 -- Task 04
 
 
-select * from content.CourseModules
+--select * from content.CourseModules
 
 
 -- query
@@ -69,3 +73,33 @@ ON m.CourseId = c.Id
 WHERE c.IsActive = 1 AND m.Id IS NULL
 
 order by C.CreditHours desc,Course
+
+
+
+-- Task 05
+
+--select * from finance.Invoices
+
+
+
+select @Today as Today,S.StudentNumber as [Student No],
+       i.InvoiceNumber as Invoice,
+       i.TotalAmount as Total,
+       i.PaidAmount as Paid,
+       (i.TotalAmount - i.PaidAmount) as Remaining,
+       i.DueAtUtc as [Due(UTC)],
+       DATEDIFF(DAY, GETUTCDATE(), i.DueAtUtc) as DaysUntilDue
+
+
+from finance.Invoices as i
+INNER JOIN [identity].StudentProfiles as S 
+on S.Id = i.StudentId
+
+
+where i.PaidAmount < i.TotalAmount
+
+order by Remaining desc, i.InvoiceNumber 
+
+
+
+
