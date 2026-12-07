@@ -102,4 +102,20 @@ order by Remaining desc, i.InvoiceNumber
 
 
 
+-- Task 06
+
+select   i.InvoiceNumber as Invoice, i.TotalAmount as Total,
+       ISNULL(p.Amount, 0) as Payment,
+      p.PaidAtUtc as PaidAtUtc,
+
+       case when p.Id IS NULL then N'No Qualifying Payment'
+            else N'Payment Recorded' end as [Status]
+
+from finance.Invoices as i
+LEFT JOIN finance.Payments as p
+       on p.InvoiceId = i.Id AND p.Amount >= 500
+
+
+order by i.InvoiceNumber , p.PaidAtUtc desc
+
 
