@@ -119,3 +119,30 @@ LEFT JOIN finance.Payments as p
 order by i.InvoiceNumber , p.PaidAtUtc desc
 
 
+
+
+-- Task 07
+/*
+select * from  delivery.Sections
+select * from  delivery.AcademicTerms
+select * from academic.Courses
+*/
+
+select c.Title as Course, c.Code + N'-' + s.SectionCode as Section,
+t.[Name] as Term,s.Capacity as Seats,
+DATEDIFF(DAY,t.StartDate,t.EndDate) as [Term Length (days)]
+
+
+from  delivery.Sections as s
+INNER JOIN academic.Courses as c 
+on c.Id = s.CourseId
+
+INNER JOIN delivery.AcademicTerms as t
+on t.Id = s.TermId
+
+where c.IsActive=1
+
+order by t.StartDate desc,Section
+
+
+
