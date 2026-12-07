@@ -24,11 +24,28 @@ on C.DepartmentId = D.Id
 order by Department,Course
 
 
+-- Task 03
+
+-- view schema
+select * from [identity].StudentProfiles
+select * from [identity].Users
 
 
+-- main query
+select 
+FORMAT(GETUTCDATE(), 'dd MMM yyyy', 'en-US') as Today,
+S.StudentNumber as [Student No],
+CONCAT(U.FirstName,' ',U.LastName) as [Full Name],
+U.Email as Email,
+ISNULL(U.PhoneNumber,N'Not Provided') as Phone,
+S.AdmissionDate as Admitted,
+DATEDIFF(DAY, S.AdmissionDate,
+GETUTCDATE()) as [Days Since Admission],
+S.CurrentGpa as GPA
 
+from [identity].StudentProfiles as S
+inner join [identity].Users as U
+on S.UserId=U.Id
 
-
-
-
+order by S.AdmissionDate desc,S.StudentNumber 
 
