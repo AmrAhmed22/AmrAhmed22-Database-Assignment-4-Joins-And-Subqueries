@@ -146,3 +146,29 @@ order by t.StartDate desc,Section
 
 
 
+-- Task 08
+/*
+select * from  delivery.Sections
+select * from  delivery.Enrollments
+*/
+
+select sp.StudentNumber as [Student No],
+CONCAT(u.FirstName,N' ',u.LastName) as [Full Name],
+s.SectionCode as Section,
+e.EnrolledAtUtc as [Enrolled At (Utc)],
+e.FinalScore as [Final Score],
+ISNULL(e.FinalGrade,N'Pending') as Grade
+
+from  delivery.Sections as s
+inner join delivery.Enrollments as e
+on s.Id=e.SectionId
+
+inner join [identity].StudentProfiles as sp
+on sp.Id = e.StudentId
+
+inner join [identity].Users as u
+on u.Id =sp.UserId
+ 
+order by e.FinalScore desc,sp.StudentNumber
+
+
