@@ -43,9 +43,29 @@ DATEDIFF(DAY, S.AdmissionDate,
 GETUTCDATE()) as [Days Since Admission],
 S.CurrentGpa as GPA
 
+
 from [identity].StudentProfiles as S
 inner join [identity].Users as U
 on S.UserId=U.Id
 
 order by S.AdmissionDate desc,S.StudentNumber 
 
+
+
+
+-- Task 04
+
+
+select * from content.CourseModules
+
+
+-- query
+select C.Code as Code , C.Title as Course, C.CreditHours as [Credit Hours],C.Price as Price
+
+from academic.Courses as C
+LEFT JOIN content.CourseModules AS m 
+ON m.CourseId = c.Id
+
+WHERE c.IsActive = 1 AND m.Id IS NULL
+
+order by C.CreditHours desc,Course
