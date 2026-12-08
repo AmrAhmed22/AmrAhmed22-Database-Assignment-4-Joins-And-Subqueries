@@ -172,3 +172,65 @@ on u.Id =sp.UserId
 order by e.FinalScore desc,sp.StudentNumber
 
 
+-- Task 09
+
+/*
+select * from content.CourseModules
+
+select * from content.Lessons
+*/
+
+select c.Title as Course,m.Title as Module,l.Title as Lesson,
+ISNULL(l.EstimatedMinutes,0) as [Minutes],
+case
+When m.Id IS NULL then N'Module Missing'
+when l.Id is null then N'Lesson Missing'
+when l.IsPublished=0 then N'Draft'
+Else N'Ready' end  
+as [Status]
+
+
+from academic.Courses as c
+left join content.CourseModules as m
+on m.CourseId=c.Id
+
+left join content.Lessons as l
+on l.ModuleId=m.Id
+
+order by c.Title,m.SortOrder,l.SortOrder
+
+
+-- Task 10
+/*select * from [identity].InstructorProfiles
+
+select * from delivery.SectionInstructors
+
+*/
+
+select I.EmployeeNumber as [Employee No],
+u.FirstName+N' '+u.LastName as Instructor,
+I.AcademicTitle as Title,
+c.Title as Course,s.SectionCode as Section,
+DATEDIFF(MONTH,I.HireDate,GETUTCDATE()) as [Months of Service],
+case 
+when (SI.IsPrimary) is null then null -- if some one not assign to section yet, thats also why i use left join
+when  SI.IsPrimary  = 1 then N'Lead Instructor'
+Else N'Supporting Instructor' end    
+as Responsibility
+
+
+from [identity].InstructorProfiles as I
+inner join [identity].Users as u
+on u.Id=I.UserId
+
+left join delivery.SectionInstructors as SI
+on I.Id=SI.InstructorId
+
+left join delivery.Sections as s
+on s.Id=SI.SectionId
+
+left join academic.Courses as c
+on c.Id=s.CourseId
+
+order by I.HireDate,Instructor
+
