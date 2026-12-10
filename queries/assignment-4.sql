@@ -475,3 +475,31 @@ where c.IsActive = 1
   )
 
 order by d.[Name] ,c.Title ,c.Code 
+
+
+-- Task 19
+
+select d.[Name]as Department,
+       count(*)as [Graded Courses],
+       avg(ca.CourseAvg *1.0)  as [Department Average]
+
+from (
+    select s.CourseId,
+           avg(e.FinalScore) as CourseAvg
+
+    from delivery.Enrollments as e
+    join delivery.Sections as s on s.Id = e.SectionId
+    where e.FinalScore is not null
+    group by s.CourseId
+
+) as ca
+
+inner join academic.Courses as c 
+on c.Id = ca.CourseId
+
+inner join academic.Departments as d 
+on d.Id = c.DepartmentId
+
+group by d.Name
+
+order by [Department Average] desc, Department
