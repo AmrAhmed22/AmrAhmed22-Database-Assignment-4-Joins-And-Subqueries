@@ -276,4 +276,41 @@ on sp.UserId=u.Id
 order by c.Title , Score desc
 
 
+-- Task 12
+/*
+select Top(50)* from delivery.Sections
+select Top(50)* from delivery.Enrollments
+select Top(50)* from delivery.StudentSchedule
+select Top(50)* from [identity].ProgramMemberships
+select Top(50)* from ref.EnrollmentStatuses -- FINALLY
+*/
+
+select c.title                                   as course,
+       s.sectioncode                             as section,
+       s.capacity                                as capacity,
+       count(*)                                  as seatstaken,
+       s.capacity - count(*)                     as seatsleft,
+       100.0 * count(*) / nullif(s.capacity, 0)as occupancypercent
+
+from delivery.Sections as s
+inner join academic.Courses as c
+on c.id = s.courseid
+
+inner join delivery.Enrollments as e
+on e.sectionid = s.id
+
+inner join ref.EnrollmentStatuses as es
+on es.id = e.enrollmentstatusid
+
+where c.isactive = 1
+  and es.countstowardcapacity = 1
+
+group by s.id, c.title, s.sectioncode, s.capacity
+having count(*) >= 20
+
+order by occupancypercent desc, s.sectioncode 
+
+
+
+
 
