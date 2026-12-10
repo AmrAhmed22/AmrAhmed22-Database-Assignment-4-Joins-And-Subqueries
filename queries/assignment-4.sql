@@ -343,3 +343,28 @@ i know there is a database updated but i didnt download it yet,i hope it is the 
 */
 
 
+
+-- Task 14
+
+select year(e.EnrolledAtUtc)            as [Year],
+       month(e.EnrolledAtUtc)           as [Month #],
+       datename(month, e.EnrolledAtUtc) as [Month],
+       count(*)                         as Enrollments,
+       count(distinct e.StudentId)      as Students,
+       count(distinct s.CourseId)       as Courses
+
+from delivery.Enrollments as e
+inner join delivery.Sections as s 
+on s.Id = e.SectionId
+
+where year(e.EnrolledAtUtc) = year(sysutcdatetime())
+
+group by year(e.EnrolledAtUtc),
+         month(e.EnrolledAtUtc),
+         datename(month, e.EnrolledAtUtc)
+
+having count(*) >= 20
+
+order by [Year], [Month #]
+
+
