@@ -451,3 +451,27 @@ where c.IsActive = 1
   )
 order by c.CreditHours desc,c.Title,c.Code
 
+
+
+-- Task 18
+
+select d.[Name],
+        c.Code ,
+       c.Title,
+       c.Price
+
+from academic.Courses as c
+inner join academic.Departments as d 
+on d.Id = c.DepartmentId
+
+where c.IsActive = 1
+  and c.Price = (
+
+      select max(c2.Price)
+      from academic.Courses as c2
+      where c2.IsActive = 1
+        and c2.DepartmentId = c.DepartmentId
+
+  )
+
+order by d.[Name] ,c.Title ,c.Code 
