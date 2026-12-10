@@ -367,4 +367,21 @@ having count(*) >= 20
 
 order by [Year], [Month #]
 
+-- Task 15
 
+select c.Code,
+       c.Title,
+       c.Price
+
+from academic.Courses as c
+
+where c.IsActive = 1
+  and c.Price > (
+
+  select avg(Price) 
+  from academic.Courses
+  where IsActive = 1
+
+  )
+
+order by c.Price desc, c.Code 
