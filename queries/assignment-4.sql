@@ -409,3 +409,45 @@ where c.IsActive = 1
 
 order by c.CreditHours desc,c.Price desc
 
+
+-- Task 17
+
+
+select c.Code as Code,
+       c.Title as Course,
+       c.CreditHours as CreditHours,
+       c.Price as Price
+
+from academic.Courses as c
+
+where c.IsActive = 1
+  and c.Price = (
+
+      select max(Price)
+      from academic.Courses
+      where IsActive = 1
+        and Price < (
+
+            select max(Price)
+            from academic.Courses
+            where IsActive = 1
+
+        )
+
+
+
+      /*  with top more easy
+
+ SELECT MIN(Price) 
+ from(
+  select distinct Top(2) c.Price
+  from academic.Courses as c
+  where IsActive = 1
+  order by c.Price desc
+  ) as t
+  */
+
+
+  )
+order by c.CreditHours desc,c.Title,c.Code
+
