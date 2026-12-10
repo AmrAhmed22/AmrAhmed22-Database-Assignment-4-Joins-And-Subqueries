@@ -385,3 +385,27 @@ where c.IsActive = 1
   )
 
 order by c.Price desc, c.Code 
+
+
+--Task 16
+
+
+select c.Code as Code,
+       c.Title as Course,
+       c.CreditHours as CreditHours,
+       c.Price as Price
+
+from academic.Courses as c
+
+where c.IsActive = 1
+  and c.CreditHours in (
+
+  select distinct Top(2) c.CreditHours
+  from academic.Courses as c
+  where IsActive = 1
+  order by CreditHours desc
+
+  )
+
+order by c.CreditHours desc,c.Price desc
+
