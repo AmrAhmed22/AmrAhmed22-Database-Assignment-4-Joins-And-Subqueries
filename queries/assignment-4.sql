@@ -311,6 +311,35 @@ having count(*) >= 20
 order by occupancypercent desc, s.sectioncode 
 
 
+-- Taskk 13
 
+select c.Code as Code,c.Title as Course ,
+Count(*) as Graded ,
+MAX(e.FinalScore * 1.0) as Highest ,
+Min(e.FinalScore * 1.0) as Lowest,
+AVG(e.FinalScore * 1.0) as Average,
+Sum(case when e.FinalScore>=c.PassingScore then 1 else 0 end) as Passed,
+Sum(case when e.FinalScore<c.PassingScore then 1 else 0 end) as Failed
+
+from delivery.Sections as s
+inner join academic.Courses as c
+on s.CourseId=c.Id
+
+inner join delivery.Enrollments as e
+on e.SectionId=s.Id
+
+where c.IsActive=1 and e.FinalScore is not null
+
+group by c.Code ,c.Title
+
+having count(*)>=10 and avg(e.FinalScore *1.0) >=85
+
+order by Average desc,Code
+
+/*
+This query didn't retrieve any data but i think i'm right? 
+i dont see the issue here! if there is any issue here in the query please let me know
+i know there is a database updated but i didnt download it yet,i hope it is the reason for that
+*/
 
 
