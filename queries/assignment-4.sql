@@ -234,3 +234,46 @@ on c.Id=s.CourseId
 
 order by I.HireDate,Instructor
 
+
+
+-- Task 11
+
+/*
+select * from [academic].Courses
+select * from delivery.Enrollments
+*/
+
+select
+
+sp.StudentNumber as [Student No],
+CONCAT(U.FirstName,' ',U.LastName) as [Name],
+c.Code as Code, c.Title as Course , 
+s.SectionCode as Section,
+c.PassingScore as PassMark,
+e.FinalScore as Score ,
+(e.FinalScore - c.PassingScore *1.0) as [Difference],
+case 
+when e.FinalScore is null then N'Pending'
+when e.FinalScore - c.PassingScore < 0 then N'Failed'
+else N'Passed' end 
+as Result
+
+
+from delivery.Sections as s
+inner join delivery.Enrollments as e
+on s.Id=e.SectionId
+
+inner join academic.Courses as c
+on s.CourseId=c.Id
+
+inner join [identity].StudentProfiles as sp
+on e.StudentId=sp.Id
+
+inner join 
+[identity].Users as u
+on sp.UserId=u.Id
+
+order by c.Title , Score desc
+
+
+
